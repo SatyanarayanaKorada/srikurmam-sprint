@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f0" />
+  <title>Srikurmam Sprint — Village Delivery Run</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://tile.openstreetmap.org" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root{--ink:#172821;--muted:#68766e;--paper:#f7f6f0;--lime:#d7fa57;--orange:#ff713d;--line:#e6e6dc;--green:#195d48}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .shell{max-width:1440px;margin:auto;padding:22px 28px 18px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:17px}.brandmark{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:var(--lime);font-size:20px}.live{display:flex;align-items:center;gap:7px;color:#56645d;font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}.dot{width:8px;height:8px;background:#42b879;border-radius:50%;box-shadow:0 0 0 4px #42b87925}
+    .hero{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px;gap:20px}.eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--green);margin-bottom:8px}.hero h1{font-size:clamp(30px,4vw,49px);letter-spacing:-.065em;line-height:.98;margin:0}.hero p{margin:9px 0 0;color:var(--muted);font-size:14px}.badge{background:white;border:1px solid var(--line);padding:10px 13px;border-radius:13px;color:#526159;font-size:12px;font-weight:700;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px;align-items:stretch}.mapbox{position:relative;min-height:610px;height:min(71vh,760px);background:#dbe4d3;border-radius:23px;overflow:hidden;border:1px solid #dfe4d8;box-shadow:0 12px 32px #223c1710}.map{position:absolute;inset:0}.map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #fff5}.hud{position:absolute;z-index:500;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}.hudcard{pointer-events:auto;background:#fffdf8ed;backdrop-filter:blur(10px);border:1px solid #fff;border-radius:15px;padding:11px 14px;box-shadow:0 4px 18px #24332018}.label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#7b857c;font-weight:800}.scoreline{display:flex;gap:25px;align-items:center}.stat strong{font-size:20px;letter-spacing:-.04em;display:block;margin-top:2px}.status{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:750}.status i{width:7px;height:7px;background:#9ba79f;border-radius:50%}.status.on i{background:#ee7138;box-shadow:0 0 0 4px #ee713830;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.45}}
+    .side{display:flex;flex-direction:column;gap:12px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px}.mission{background:var(--ink);color:white;border:0;min-height:226px;display:flex;flex-direction:column}.mission .label{color:#aebbb1}.mission h2{font-size:23px;letter-spacing:-.05em;line-height:1.1;margin:10px 0 8px}.mission p{font-size:13px;line-height:1.5;color:#c5cec6;margin:0}.dest{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:19px}.desticon{width:37px;height:37px;background:#ffffff18;border-radius:12px;display:grid;place-items:center;font-size:18px}.dest strong{font-size:13px;display:block}.dest small{display:block;color:#aebbb1;font-size:11px;margin-top:2px}.btn{margin-top:16px;border:0;background:var(--lime);color:var(--ink);font-weight:850;border-radius:12px;padding:13px 15px;font:inherit;font-size:13px;cursor:pointer;transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-1px);filter:brightness(1.03)}.btn:disabled{opacity:.65;cursor:default;transform:none}.how h3,.places h3{font-size:14px;letter-spacing:-.02em;margin:0 0 13px}.step{display:flex;gap:10px;margin:11px 0;color:#58665e;font-size:12px;line-height:1.4}.num{flex:0 0 21px;height:21px;border-radius:7px;background:#eff2e9;display:grid;place-items:center;color:#376b4d;font-weight:850;font-size:10px}.places{padding-bottom:14px}.poi-list{display:grid;gap:7px}.poi{display:flex;align-items:center;gap:9px;font-size:12px;color:#4e5e54}.poi span:first-child{font-size:15px;width:22px}.hint{font-size:11px;color:#79857d;line-height:1.45;margin:12px 0 0}.footer{font-size:10px;color:#7a867d;margin-top:13px;display:flex;justify-content:space-between;gap:20px}.leaflet-control-attribution{font-size:9px!important}.leaflet-popup-content-wrapper{border-radius:14px}.leaflet-popup-content{font:12px/1.45 inherit}.marker{font-size:23px;filter:drop-shadow(0 2px 2px #16291d55)}.rider{font-size:25px;filter:drop-shadow(0 2px 2px #16291d66)}.leaflet-marker-icon{transition:transform .2s}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.mapbox{height:58vh;min-height:410px}.side{display:grid;grid-template-columns:1fr 1fr}.mission{grid-row:span 2}.shell{padding:17px}.footer{flex-direction:column;gap:4px}}
+    @media(max-width:560px){.hero{align-items:start;flex-direction:column;gap:12px}.hero h1{font-size:34px}.mapbox{height:55vh;min-height:360px;border-radius:17px}.side{display:flex}.hud{top:10px;left:10px;right:10px}.hudcard{padding:9px 10px}.scoreline{gap:14px}.stat strong{font-size:17px}.live{font-size:10px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand"><span class="brandmark">🛵</span> SRIKURMAM SPRINT</div><div class="live"><span class="dot"></span> Real village map</div></header>
+    <section class="hero"><div><div class="eyebrow">A little village. A big delivery run.</div><h1>Ride the lanes.<br>Beat the clock.</h1><p>Make quick deliveries around Srikurmam and rack up your best score.</p></div><div class="badge">📍 Srikurmam · Srikakulam · 532404</div></section>
+    <section class="layout">
+      <div class="mapbox"><div id="map" class="map" aria-label="Interactive map of Srikurmam village"></div><div class="hud"><div class="hudcard"><div class="scoreline"><div class="stat"><div class="label">Deliveries</div><strong id="score">0</strong></div><div class="stat"><div class="label">Best run</div><strong id="best">0</strong></div><div class="stat"><div class="label">Time</div><strong id="time">01:30</strong></div></div></div><div class="hudcard status" id="status"><i></i><span>Ready when you are</span></div></div></div>
+      <aside class="side">
+        <section class="panel mission"><div class="label">Today's run · 01</div><h2 id="missionTitle">The temple-town dash</h2><p id="missionText">Pick up a parcel near the temple, then ride to the highlighted stop. Every successful drop adds time and points.</p><div class="dest"><div class="desticon" id="destIcon">🛕</div><div><strong id="destName">Sri Kurmanatha Swamy Temple</strong><small id="destMeta">Your first delivery stop</small></div></div><button class="btn" id="start">Start your run&nbsp; →</button></section>
+        <section class="panel how"><h3>How to play</h3><div class="step"><span class="num">1</span><span>Tap <b>Start your run</b> to begin the 90-second challenge.</span></div><div class="step"><span class="num">2</span><span>Follow the glowing destination marker on the village map.</span></div><div class="step"><span class="num">3</span><span>Tap the marker to deliver. Chain stops to beat your best.</span></div></section>
+        <section class="panel places"><h3>Village landmarks &amp; shops</h3><div class="poi-list" id="placesList"><div class="poi"><span>🛕</span><span>Sri Kurmanatha Swamy Temple</span></div><div class="poi"><span>🚌</span><span>Srikurmam Village Bus Stop</span></div><div class="poi"><span>🏥</span><span>Government Hospital area</span></div></div><p class="hint" id="shopNote">Checking for nearby named shops…</p></section>
+      </aside>
+    </section>
+    <footer class="footer"><span>Made for the lanes and landmarks of Srikurmam, Andhra Pradesh.</span><span>Map data © OpenStreetMap contributors · Tiles © OpenStreetMap</span></footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Village coordinates: Sri Kurmam temple vicinity, Gara mandal.
+    const map = L.map('map', {zoomControl:false, scrollWheelZoom:true}).setView([18.2718,84.0064], 16);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+    L.control.zoom({position:'bottomright'}).addTo(map);
+    const spots = [
+      {name:'Sri Kurmanatha Swamy Temple',icon:'🛕',lat:18.2718,lng:84.0064,desc:'Village landmark and first delivery stop'},
+      {name:'Srikurmam Village Bus Stop',icon:'🚌',lat:18.2699,lng:84.0090,desc:'Village bus stop near the temple'},
+      {name:'Government Hospital area',icon:'🏥',lat:18.2740,lng:84.0034,desc:'Mapped public service nearby'}
+    ];
+    const icon = (emoji, cls='marker') => L.divIcon({className:'',html:`<div class="${cls}">${emoji}</div>`,iconSize:[34,34],iconAnchor:[17,17]});
+    const placeMarkers=[];
+    spots.forEach((s,i)=>{const m=L.marker([s.lat,s.lng],{icon:icon(s.icon),opacity:i===0?1:.8}).addTo(map);m.bindPopup(`<b>${s.name}</b><br>${s.desc}`);placeMarkers.push(m);});
+    fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent('[out:json][timeout:15];(node(around:1100,18.2718,84.0064)[shop];way(around:1100,18.2718,84.0064)[shop];node(around:1100,18.2718,84.0064)[amenity~"cafe|restaurant|fast_food"];way(around:1100,18.2718,84.0064)[amenity~"cafe|restaurant|fast_food"];);out center tags;'))
+      .then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+        const found=[];for(const el of (data.elements||[])){const lat=el.lat??el.center?.lat,lng=el.lon??el.center?.lon,name=el.tags?.name;if(lat&&lng&&name&&!found.some(x=>x.name===name)){found.push({name,icon:el.tags.amenity?'☕':'🏪',lat,lng,desc:'Mapped local business'});}}
+        found.forEach(s=>{const i=spots.push(s)-1,m=L.marker([s.lat,s.lng],{icon:icon(s.icon),opacity:.8}).addTo(map);m.bindPopup(`<b>${s.name}</b><br>Mapped local business`);placeMarkers.push(m);m.on('click',()=>{if(running&&i===target)deliver();else if(running)setStatus('Wrong stop — follow the glowing marker',true)});});
+        if(found.length){$('placesList').innerHTML='<div class="poi"><span>🏪</span><span>'+found.slice(0,5).map(s=>s.name).join('</span></div><div class="poi"><span>🏪</span><span>')+'</span></div>';$('shopNote').textContent=`${found.length} named nearby places loaded from OpenStreetMap.`;}
+      }).catch(()=>{$('shopNote').textContent='Nearby shop names appear when they are available in OpenStreetMap.';});
+    let player=L.marker([18.2711,84.0055],{icon:icon('🛵','rider'),zIndexOffset:1000}).addTo(map).bindPopup('<b>Your scooter</b><br>Ready for the village run!');
+    let running=false,score=0,seconds=90,clock=null,target=0,best=Number(localStorage.getItem('srikurmamBest')||0);
+    document.getElementById('best').textContent=best;
+    const $=id=>document.getElementById(id);
+    function timeText(){return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`}
+    function setStatus(text,on=false){$('status').classList.toggle('on',on);$('status').querySelector('span').textContent=text;}
+    function chooseTarget(){let next;do{next=Math.floor(Math.random()*spots.length)}while(next===target);target=next;const s=spots[target];$('destName').textContent=s.name;$('destIcon').textContent=s.icon;$('destMeta').textContent='Ride here and tap the marker';$('missionTitle').textContent=score?'Next parcel, quick!':'The temple-town dash';placeMarkers.forEach((m,i)=>{m.setOpacity(i===target?1:.45);m.setZIndexOffset(i===target?500:0)});placeMarkers[target].openPopup();map.panTo([s.lat,s.lng],{animate:true,duration:.55});}
+    let delivering=false;
+    function deliver(){if(!running||delivering)return;delivering=true;const s=spots[target],from=player.getLatLng(),to=L.latLng(s.lat,s.lng),start=performance.now(),duration=850;setStatus('Parcel on the way…',true);function ride(now){const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3);player.setLatLng([from.lat+(to.lat-from.lat)*ease,from.lng+(to.lng-from.lng)*ease]);if(t<1){requestAnimationFrame(ride);return;}score++;seconds=Math.min(99,seconds+8);$('score').textContent=score;$('destMeta').textContent='Delivered! +1 delivery · +8 sec';setStatus(`Nice run! Delivered at ${s.name}`,true);delivering=false;setTimeout(()=>{if(running)chooseTarget()},650);}requestAnimationFrame(ride);}
+    placeMarkers.forEach((m,i)=>m.on('click',()=>{if(running&&i===target)deliver();else if(running)setStatus('Wrong stop — follow the glowing marker',true)}));
+    $('start').addEventListener('click',()=>{if(running)return;running=true;score=0;seconds=90;$('score').textContent='0';$('start').textContent='Run in progress…';$('start').disabled=true;setStatus('Find the glowing delivery stop',true);chooseTarget();clock=setInterval(()=>{seconds--; $('time').textContent=timeText();if(seconds<=0){clearInterval(clock);running=false;$('start').disabled=false;$('start').textContent='Ride again  ↻';setStatus(`Run complete · ${score} deliveries`,false);$('missionTitle').textContent='Run complete!';$('missionText').textContent=`You made ${score} ${score===1?'delivery':'deliveries'} around Srikurmam. Fancy another lap?`;if(score>best){best=score;localStorage.setItem('srikurmamBest',best);$('best').textContent=best;}placeMarkers.forEach(m=>m.closePopup());}},1000);});
+  </script>
+</body>
+</html>
